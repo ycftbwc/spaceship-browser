@@ -11,28 +11,34 @@ if [ ! -x "$NINJA" ]; then
   NINJA="$(command -v ninja)"
 fi
 
-# Collect all direct inputs of final `chrome` binary plus runtime shipped targets,
+# Collect all direct inputs of final `chrome` binary plus existing shipped runtime targets,
 # leaving only the final ThinLTO `chrome` link for the isolated `link` job.
-TARGETS_FILE="/tmp/spaceship_prelink_targets.txt"
-python3 - "$NINJA" "$SRC_DIR" "$OUT_DIR" "$TARGETS_FILE" <<'PY'
+python3 - "$NINJA" "${SRC_DIR}/${OUT_DIR}" <<'PY'
 import pathlib, subprocess, sys
 
-ninja, src_dir, out_dir, out_file = sys.argv[1:]
-proc = subprocess.run([ninja, "-C", str(pathlib.Path(src_dir) / out_dir), "-t", "query", "chrome"], text=True, capture_output=True, check=True)
+ninja, build_dir = sys.argv[1], pathlib.Path(sys.argv[2])
+proc = subprocess.run([ninja, "-C", str(build_dir), "-t", "query", "chrome"], text=True, capture_output=True, check=True)
 targets = []
 in_inputs = False
-for line in proc.stdout.splitlines():
-    if line.strip() == "inputs:":
+for raw in proc.stdout.splitlines():
+    stripped = raw.strip()
+    if stripped.startswith("input:"):
         in_inputs = True
         continue
-    if line.strip() == "outputs:":
+    if stripped.startswith("outputs:"):
         break
-    if in_inputs:
-        t = line.strip()
-        if t and not t.startswith("|"):
-            targets.append(t.lstrip("| ").strip())
-        elif t.startswith("| "):
-            targets.append(t[2:].strip())
+    if in_inputs and stripped:
+        if stripped.startswith("||"):
+            continue
+        if stripped.startswith("| "):
+            targets.append(stripped[2:].strip())
+        else:
+            targets.append(stripped)
+
+assert len(targets) > 100, f"Expected >100 chrome link inputs, parsed {len(targets)}"
+
+all_graph = subprocess.run([ninja, "-C", str(build_dir), "-t", "targets", "all"], text=True, capture_output=True, check=True)
+known = {line.split(":", 1)[0].strip() for line in all_graph.stdout.splitlines() if ":" in line}
 
 extra_runtime = [
     "chrome_crashpad_handler",
@@ -51,14 +57,23 @@ extra_runtime = [
     "xdg-mime",
     "xdg-settings",
 ]
-all_targets = list(dict.fromkeys([*targets, *extra_runtime]))
-pathlib.Path(out_file).write_text("\n".join(all_targets) + "\n", encoding="utf-8")
-print(f"Prepared {len(all_targets)} pre-link targets for ninja")
+valid_extra = [t for t in extra_runtime if t in known]
+all_targets = list(dict.fromkeys([*targets, *valid_extra]))
+
+def ninja_esc(s: str) -> str:
+    return s.replace("$", "$$").replace(":", "$:").replace(" ", "$ ")
+
+prelink_file = build_dir / "build_prelink.ninja"
+lines = [
+    "include build.ninja",
+    "build spaceship_prelink: phony " + " ".join(ninja_esc(t) for t in all_targets),
+]
+prelink_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+print(f"Wrote {prelink_file} with {len(all_targets)} pre-link targets ({len(targets)} chrome inputs + {len(valid_extra)} runtime targets)")
 PY
 
 set +e
-timeout -k 3m -s INT "${TIMEOUT_SEC}s" \
-  xargs -a "$TARGETS_FILE" "$NINJA" -C "${SRC_DIR}/${OUT_DIR}" -j 4
+timeout -k 3m -s INT "${TIMEOUT_SEC}s" "$NINJA" -C "${SRC_DIR}/${OUT_DIR}" -f build_prelink.ninja -j 4 spaceship_prelink
 rc=$?
 set -e
 
