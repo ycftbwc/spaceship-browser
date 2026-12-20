@@ -1,0 +1,15 @@
+From: Spaceship Browser Authors (adapted from Thorium)
+Subject: Prioritize active page navigation over prerendering in renderer boost
+
+--- a/third_party/blink/common/features.cc
++++ b/third_party/blink/common/features.cc
+@@ -2212,7 +2212,7 @@
+ BASE_FEATURE_PARAM(bool,
+                    kBoostRenderProcessForLoadingPrioritizePrerendering,
+                    &kBoostRenderProcessForLoading,
+                    "prioritize_prerendering",
+-                   true);
++                   false);
+ 
+ // If true is specified, kBoostRenderProcessForLoading feature only prioritizes
+ // the renderer process that is used for prerendering. This is a part of an

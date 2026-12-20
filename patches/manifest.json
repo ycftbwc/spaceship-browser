@@ -747,5 +747,68 @@
     "version": "159.0.8154.112-1 (f14b2da7fa)",
     "license": "BSD-3-Clause",
     "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "02-performance/x86-64-isa-and-thinlto-tuning.patch": {
+    "feature": "x86-64-v2/v3 ISA targeting, ThinLTO O2/import_instr_limit=50, -O3",
+    "origin": "Spaceship Browser (inspired by Thorium)",
+    "version": "159.0.8154.112",
+    "license": "BSD-3-Clause",
+    "perf_impact": "major positive perf gain"
+  },
+  "02-performance/enable-parallel-downloading-by-default.patch": {
+    "feature": "Enable parallel downloading by default",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "positive download throughput"
+  },
+  "02-performance/blink-loading-priority.patch": {
+    "feature": "Prioritize active page loading over prerendering",
+    "origin": "Spaceship Browser (adapted from Thorium)",
+    "version": "159.0.8154.112",
+    "license": "BSD-3-Clause",
+    "perf_impact": "positive active tab responsiveness"
+  },
+  "03-hardening/disable-gssapi-to-enable-network-service-sandbox.patch": {
+    "feature": "Disable automatic GSSAPI load so Network Service Sandbox stays enabled",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "zero runtime perf cost"
+  },
+  "03-hardening/add-feature-to-disable-pdf-javascript.patch": {
+    "feature": "Disable JavaScript execution in built-in PDF viewer by default",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "zero web perf cost"
+  },
+  "03-hardening/strict-popup-blocking.patch": {
+    "feature": "Tighten popup blocking defaults",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "zero runtime perf cost"
+  },
+  "03-hardening/disable-global-shortcuts-portal.patch": {
+    "feature": "Disable XDG GlobalShortcuts portal integration",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "zero runtime perf cost"
+  },
+  "03-hardening/clear-windowname-property-across-contexts.patch": {
+    "feature": "Clear window.name across cross-origin navigations",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "zero runtime perf cost"
+  },
+  "03-hardening/add-cross-origin-referrer-clearing-feature.patch": {
+    "feature": "Add cross-origin referrer clearing feature",
+    "origin": "secureblue/Trivalent",
+    "version": "live (83aec3c7ab)",
+    "license": "Apache-2.0",
+    "perf_impact": "zero runtime perf cost"
   }
 }

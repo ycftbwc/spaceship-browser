@@ -8,8 +8,8 @@
 - [x] Phase 2.1: Repo scaffold, scripts, LICENSE, README, DECISIONS, PROGRESS
 - [x] Phase 2.2: Build configuration (`config/flags.*.gn`)
 - [x] Phase 2.3: Layer 1 — Degoogling (`patches/01-ungoogled/`)
-- [ ] Phase 2.4: Layer 2 — Performance optimizations (`patches/02-performance/`)
-- [ ] Phase 2.5: Layer 3 — Zero-cost hardening (`patches/03-hardening/`)
+- [x] Phase 2.4: Layer 2 — Performance optimizations (`patches/02-performance/`)
+- [x] Phase 2.5: Layer 3 — Zero-cost hardening (`patches/03-hardening/`)
 - [ ] Phase 2.6: Layer 4 — Helium offline bangs & UI (`patches/04-helium/`)
 - [ ] Phase 2.7: Layer 5 — uBlock Origin MV2 & Shields privacy (`patches/05-shields-ublock/`)
 - [ ] Phase 2.8: Pending CI workflows in `ci-pending/` & push to GitHub

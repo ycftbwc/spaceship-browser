@@ -106,3 +106,16 @@
 01-ungoogled/extra/ungoogled-chromium/bundle-hyphenation-patterns.patch
 01-ungoogled/extra/ungoogled-chromium/add-flag-for-disabling-jit.patch
 01-ungoogled/extra/ungoogled-chromium/add-flag-to-hide-window-buttons.patch
+
+# Layer 2: Performance Optimizations
+02-performance/x86-64-isa-and-thinlto-tuning.patch
+02-performance/enable-parallel-downloading-by-default.patch
+02-performance/blink-loading-priority.patch
+
+# Layer 3: Zero-Cost Security & Privacy Hardening (Apache-2.0)
+03-hardening/disable-gssapi-to-enable-network-service-sandbox.patch
+03-hardening/add-feature-to-disable-pdf-javascript.patch
+03-hardening/strict-popup-blocking.patch
+03-hardening/disable-global-shortcuts-portal.patch
+03-hardening/clear-windowname-property-across-contexts.patch
+03-hardening/add-cross-origin-referrer-clearing-feature.patch

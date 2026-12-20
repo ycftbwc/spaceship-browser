@@ -1,0 +1,89 @@
+From: Spaceship Browser Authors
+Subject: Add x86-64-v2/v3 ISA targeting, ThinLTO O2/import tuning, and -O3 optimization
+
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -52,6 +52,16 @@
+   lld_path = default_lld_path
+ }
+ 
++declare_args() {
++  # Target x86-64 microarchitecture level ("x86-64-v2" or "x86-64-v3").
++  spaceship_x86_isa = "x86-64-v2"
++
++  # ThinLTO parallelism ("all" or numeric thread count).
++  spaceship_thinlto_jobs = "all"
++
++  # ThinLTO cross-module instruction import limit.
++  spaceship_thinlto_import_limit = 50
++}
++
+ declare_args() {
+   # Normally, Android builds are lightly optimized, even for debug builds, to
+   # keep binary size down. Setting this flag to true disables such optimization
+@@ -564,6 +574,10 @@
+     # Do not use the -pthread ldflag here since it becomes a no-op
+     # when using -nodefaultlibs, which would cause an unused argument
+     # error.  "-lpthread" is added in //build/config:default_libs.
++    if (is_linux && current_cpu == "x64" && is_a_target_toolchain &&
++        spaceship_x86_isa != "") {
++      rustflags += [ "-Ctarget-cpu=" + spaceship_x86_isa ]
++    }
+   }
+ 
+   # ChromeOS-specific compiler flags setup.
+@@ -809,7 +823,7 @@
+     # [0]: https://pinpoint-dot-chromeperf.appspot.com/job/16984a18be0000
+     # [1]: https://pinpoint-dot-chromeperf.appspot.com/job/11984a18be0000
+     # [2]: https://ci.chromium.org/ui/p/chromium/builders/try/android-binary-size/1848442
+-    import_instr_limit = 30
++    import_instr_limit = spaceship_thinlto_import_limit
+ 
+     if (is_win) {
+       ldflags += [
+@@ -828,7 +842,7 @@
+       # and let it use all cores.
+       # TODO(thakis): Check if '=0' (that is, number of cores, instead
+       # of "all" which means number of hardware threads) is faster.
+-      ldflags += [ "-Wl,--thinlto-jobs=all" ]
++      ldflags += [ "-Wl,--thinlto-jobs=" + spaceship_thinlto_jobs ]
+ 
+       if (is_chromeos) {
+         # ARM was originally set lower than x86 to keep the size
+@@ -1285,6 +1299,9 @@
+ config("thinlto_optimize_default") {
+   if (!is_debug && use_thin_lto && is_a_target_toolchain) {
+     lto_opt_level = 0
++    if (is_official_build && is_linux && thin_lto_enable_optimizations) {
++      lto_opt_level = 2
++    }
+ 
+     if (is_win) {
+       ldflags = [ "/opt:lldlto=" + lto_opt_level ]
+@@ -1355,6 +1372,13 @@
+   }
+   cflags = cpu_abi_cflags
+   ldflags = cpu_abi_ldflags
++  if (is_linux && current_cpu == "x64" && is_a_target_toolchain && is_clang &&
++      spaceship_x86_isa != "") {
++    cflags += [
++      "-march=" + spaceship_x86_isa,
++      "-mtune=generic",
++    ]
++  }
+   defines = cpu_abi_defines
+   asmflags = cflags
+ }
+@@ -2706,7 +2730,11 @@
+     # vectorization while otherwise optimizing for size.
+     rustflags = [ "-Copt-level=s" ]
+   } else {
+-    cflags = [ "-O2" ] + common_optimize_on_cflags
++    if (is_linux && is_official_build && is_clang) {
++      cflags = [ "-O3" ] + common_optimize_on_cflags
++    } else {
++      cflags = [ "-O2" ] + common_optimize_on_cflags
++    }
+ 
+     # The `-O3` for clang turns on extra optimizations compared to the standard
+     # `-O2`. But for rust, `-Copt-level=3` is the default and is thus reliable
