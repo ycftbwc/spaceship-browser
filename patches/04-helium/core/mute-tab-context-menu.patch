@@ -44,10 +44,9 @@
    const std::optional<split_tabs::SplitTabId> split =
 --- a/chrome/browser/ui/tabs/tab_strip_model.cc
 +++ b/chrome/browser/ui/tabs/tab_strip_model.cc
-@@ -240,6 +240,7 @@ bool ShouldActivateWindowForContextMenuC
+@@ -240,5 +240,6 @@ bool ShouldActivateWindowForContextMenuC
      case TabStripModel::CommandAiModeUnshare:
      case TabStripModel::CommandToggleFocusGroup:
-     case TabStripModel::CommandDiscard:
 +    case TabStripModel::CommandToggleTabMuted:
        return true;
    }
@@ -115,10 +114,9 @@
    bool WillContextMenuMuteSites(tabs::TabHandle context_tab);
 --- a/components/tabs/public/tab_context_menu_command.h
 +++ b/components/tabs/public/tab_context_menu_command.h
-@@ -44,6 +44,7 @@ enum TabContextMenuCommand {
+@@ -44,5 +44,6 @@ enum TabContextMenuCommand {
    CommandAiModeUnshare,
    CommandToggleFocusGroup,
-   CommandDiscard,
 +  CommandToggleTabMuted,
  };
  // LINT.ThenChange(//tools/metrics/histograms/metadata/tab/histograms.xml:TabContextMenuCommand)
