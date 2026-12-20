@@ -3,7 +3,7 @@ Subject: Prioritize active page navigation over prerendering in renderer boost
 
 --- a/third_party/blink/common/features.cc
 +++ b/third_party/blink/common/features.cc
-@@ -2212,7 +2212,7 @@
+@@ -2212,8 +2212,8 @@
  BASE_FEATURE_PARAM(bool,
                     kBoostRenderProcessForLoadingPrioritizePrerendering,
                     &kBoostRenderProcessForLoading,

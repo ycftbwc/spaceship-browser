@@ -3,7 +3,7 @@ Subject: Add x86-64-v2/v3 ISA targeting, ThinLTO O2/import tuning, and -O3 optim
 
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
-@@ -52,6 +52,16 @@
+@@ -53,6 +53,17 @@
    lld_path = default_lld_path
  }
  

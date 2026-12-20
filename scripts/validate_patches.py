@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate patch series, manifest metadata, unified diff syntax, and orphan files."""
+"""Validate patch series, manifest metadata, unified diff hunk counts, and orphan files."""
 
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -10,6 +11,7 @@ PATCHES_DIR = ROOT / "patches"
 SERIES_PATH = PATCHES_DIR / "series"
 MANIFEST_PATH = PATCHES_DIR / "manifest.json"
 REQUIRED_KEYS = {"feature", "origin", "version", "license", "perf_impact"}
+HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
 def check_diff_syntax(path: pathlib.Path) -> list[str]:
@@ -17,13 +19,55 @@ def check_diff_syntax(path: pathlib.Path) -> list[str]:
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     has_header = False
     has_hunk = False
+    in_hunk = False
+    old_expected = new_expected = 0
+    old_seen = new_seen = 0
+    hunk_line = 0
+
+    def close_hunk() -> None:
+        nonlocal in_hunk
+        if in_hunk and (old_seen != old_expected or new_seen != new_expected):
+            errors.append(
+                f"{path.name}:{hunk_line}: hunk count mismatch "
+                f"(expected -{old_expected}/+{new_expected}, got -{old_seen}/+{new_seen})"
+            )
+        in_hunk = False
+
     for idx, line in enumerate(lines, 1):
         if line.startswith("--- "):
+            close_hunk()
             has_header = True
-        elif line.startswith("@@ "):
+            continue
+        if line.startswith("+++ ") or line.startswith("diff --git "):
+            close_hunk()
+            continue
+        m = HUNK_RE.match(line)
+        if m:
+            close_hunk()
             has_hunk = True
-            if "@@" not in line[3:]:
-                errors.append(f"{path.name}:{idx}: malformed hunk header: {line}")
+            in_hunk = True
+            hunk_line = idx
+            old_expected = int(m.group(2)) if m.group(2) is not None else 1
+            new_expected = int(m.group(4)) if m.group(4) is not None else 1
+            old_seen = 0
+            new_seen = 0
+            continue
+        if in_hunk:
+            if line.startswith("\\ No newline at end of file"):
+                continue
+            if line == "" and old_seen >= old_expected and new_seen >= new_expected:
+                close_hunk()
+                continue
+            if line.startswith("-"):
+                old_seen += 1
+            elif line.startswith("+"):
+                new_seen += 1
+            elif line.startswith(" ") or line == "":
+                old_seen += 1
+                new_seen += 1
+            else:
+                close_hunk()
+    close_hunk()
     if not has_header or not has_hunk:
         errors.append(f"{path.name}: missing unified diff header or @@ hunk")
     return errors
@@ -66,11 +110,7 @@ def main() -> int:
         if missing:
             errors.append(f"Manifest entry {rel} missing keys: {sorted(missing)}")
 
-    # Check for orphan .patch files on disk
-    disk_patches = sorted(
-        str(p.relative_to(PATCHES_DIR))
-        for p in PATCHES_DIR.rglob("*.patch")
-    )
+    disk_patches = sorted(str(p.relative_to(PATCHES_DIR)) for p in PATCHES_DIR.rglob("*.patch"))
     for rel in disk_patches:
         if rel not in seen:
             errors.append(f"Orphan patch not listed in patches/series: {rel}")
