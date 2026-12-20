@@ -7,7 +7,7 @@
 - [x] Phase 1: Research & version pin (`159.0.8154.112`)
 - [x] Phase 2.1: Repo scaffold, scripts, LICENSE, README, DECISIONS, PROGRESS
 - [x] Phase 2.2: Build configuration (`config/flags.*.gn`)
-- [ ] Phase 2.3: Layer 1 — Degoogling (`patches/01-ungoogled/`)
+- [x] Phase 2.3: Layer 1 — Degoogling (`patches/01-ungoogled/`)
 - [ ] Phase 2.4: Layer 2 — Performance optimizations (`patches/02-performance/`)
 - [ ] Phase 2.5: Layer 3 — Zero-cost hardening (`patches/03-hardening/`)
 - [ ] Phase 2.6: Layer 4 — Helium offline bangs & UI (`patches/04-helium/`)

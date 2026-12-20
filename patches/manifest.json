@@ -1,0 +1,751 @@
+{
+  "01-ungoogled/upstream-fixes/missing-dependencies.patch": {
+    "feature": "ungoogled-chromium: upstream-fixes/missing-dependencies.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/inox-patchset/0001-fix-building-without-safebrowsing.patch": {
+    "feature": "ungoogled-chromium: core/inox-patchset/0001-fix-building-without-safebrowsing.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/inox-patchset/0003-disable-autofill-download-manager.patch": {
+    "feature": "ungoogled-chromium: core/inox-patchset/0003-disable-autofill-download-manager.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/inox-patchset/0005-disable-default-extensions.patch": {
+    "feature": "ungoogled-chromium: core/inox-patchset/0005-disable-default-extensions.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/inox-patchset/0015-disable-update-pings.patch": {
+    "feature": "ungoogled-chromium: core/inox-patchset/0015-disable-update-pings.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/inox-patchset/0021-disable-rlz.patch": {
+    "feature": "ungoogled-chromium: core/inox-patchset/0021-disable-rlz.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/iridium-browser/safe_browsing-disable-incident-reporting.patch": {
+    "feature": "ungoogled-chromium: core/iridium-browser/safe_browsing-disable-incident-reporting.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/iridium-browser/safe_browsing-disable-reporting-of-safebrowsing-over.patch": {
+    "feature": "ungoogled-chromium: core/iridium-browser/safe_browsing-disable-reporting-of-safebrowsing-over.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-crash-reporter.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-crash-reporter.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-google-host-detection.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-google-host-detection.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/replace-google-search-engine-with-nosearch.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/replace-google-search-engine-with-nosearch.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/toggle-translation-via-switch.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/toggle-translation-via-switch.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-untraceable-urls.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-untraceable-urls.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-profile-avatar-downloading.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-profile-avatar-downloading.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-gcm.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-gcm.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-domain-reliability.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-domain-reliability.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/block-trk-and-subdomains.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/block-trk-and-subdomains.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-gaia.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-gaia.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-fonts-googleapis-references.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-fonts-googleapis-references.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-webstore-urls.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-webstore-urls.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/fix-learn-doubleclick-hsts.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/fix-learn-doubleclick-hsts.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-webrtc-log-uploader.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-webrtc-log-uploader.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-ai.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-ai.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/fix-building-with-prunned-binaries.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/fix-building-with-prunned-binaries.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-network-time-tracker.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-network-time-tracker.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/disable-mei-preload.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/disable-mei-preload.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/fix-building-without-safebrowsing.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/fix-building-without-safebrowsing.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/remove-unused-preferences-fields.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/remove-unused-preferences-fields.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/block-requests.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/block-requests.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/doh-changes.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/doh-changes.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/extensions-manifestv2.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/extensions-manifestv2.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/remove-f1-shortcut.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/remove-f1-shortcut.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/move-js-optimizer-unfamiliar-sites.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/move-js-optimizer-unfamiliar-sites.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/ungoogled-chromium/remove-navigation-source-param.patch": {
+    "feature": "ungoogled-chromium: core/ungoogled-chromium/remove-navigation-source-param.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/core/bromite/disable-fetching-field-trials.patch": {
+    "feature": "ungoogled-chromium: core/bromite/disable-fetching-field-trials.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-ungoogled-flag-headers.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-ungoogled-flag-headers.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/inox-patchset/0006-modify-default-prefs.patch": {
+    "feature": "ungoogled-chromium: extra/inox-patchset/0006-modify-default-prefs.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/inox-patchset/0008-restore-classic-ntp.patch": {
+    "feature": "ungoogled-chromium: extra/inox-patchset/0008-restore-classic-ntp.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/inox-patchset/0013-disable-missing-key-warning.patch": {
+    "feature": "ungoogled-chromium: extra/inox-patchset/0013-disable-missing-key-warning.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/inox-patchset/0016-chromium-sandbox-pie.patch": {
+    "feature": "ungoogled-chromium: extra/inox-patchset/0016-chromium-sandbox-pie.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/inox-patchset/0019-disable-battery-status-service.patch": {
+    "feature": "ungoogled-chromium: extra/inox-patchset/0019-disable-battery-status-service.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/debian/disable/google-api-warning.patch": {
+    "feature": "ungoogled-chromium: extra/debian/disable/google-api-warning.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/iridium-browser/mime_util-force-text-x-suse-ymp-to-be-downloaded.patch": {
+    "feature": "ungoogled-chromium: extra/iridium-browser/mime_util-force-text-x-suse-ymp-to-be-downloaded.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/iridium-browser/prefs-always-prompt-for-download-directory-by-defaul.patch": {
+    "feature": "ungoogled-chromium: extra/iridium-browser/prefs-always-prompt-for-download-directory-by-defaul.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/iridium-browser/updater-disable-auto-update.patch": {
+    "feature": "ungoogled-chromium: extra/iridium-browser/updater-disable-auto-update.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/iridium-browser/Remove-EV-certificates.patch": {
+    "feature": "ungoogled-chromium: extra/iridium-browser/Remove-EV-certificates.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/iridium-browser/browser-disable-profile-auto-import-on-first-run.patch": {
+    "feature": "ungoogled-chromium: extra/iridium-browser/browser-disable-profile-auto-import-on-first-run.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/bromite/fingerprinting-flags-client-rects-and-measuretext.patch": {
+    "feature": "ungoogled-chromium: extra/bromite/fingerprinting-flags-client-rects-and-measuretext.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/bromite/flag-max-connections-per-host.patch": {
+    "feature": "ungoogled-chromium: extra/bromite/flag-max-connections-per-host.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/bromite/flag-fingerprinting-canvas-image-data-noise.patch": {
+    "feature": "ungoogled-chromium: extra/bromite/flag-fingerprinting-canvas-image-data-noise.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-components-ungoogled.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-components-ungoogled.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/disable-formatting-in-omnibox.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/disable-formatting-in-omnibox.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-ipv6-probing-option.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-ipv6-probing-option.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/remove-disable-setuid-sandbox-as-bad-flag.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/remove-disable-setuid-sandbox-as-bad-flag.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/disable-intranet-redirect-detector.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/disable-intranet-redirect-detector.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/disable-download-quarantine.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/disable-download-quarantine.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/fix-building-without-mdns-and-service-discovery.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/fix-building-without-mdns-and-service-discovery.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-configure-extension-downloading.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-configure-extension-downloading.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-search-engine-collection.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-search-engine-collection.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-disable-beforeunload.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-disable-beforeunload.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-force-punycode-hostnames.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-force-punycode-hostnames.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-show-avatar-button.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-show-avatar-button.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-suggestions-url-field.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-suggestions-url-field.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-hide-crashed-bubble.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-hide-crashed-bubble.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-scroll-tabs.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-scroll-tabs.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/enable-paste-and-go-new-tab-button.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/enable-paste-and-go-new-tab-button.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-bookmark-bar-ntp.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-bookmark-bar-ntp.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/enable-menu-on-reload-button.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/enable-menu-on-reload-button.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-omnibox-autocomplete-filtering.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-omnibox-autocomplete-filtering.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/disable-dial-repeating-discovery.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/disable-dial-repeating-discovery.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/remove-uneeded-ui.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/remove-uneeded-ui.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-close-window-with-last-tab.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-close-window-with-last-tab.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-convert-popups-to-tabs.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-convert-popups-to-tabs.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-disable-local-history-expiration.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-disable-local-history-expiration.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-extra-channel-info.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-extra-channel-info.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/prepopulated-search-engines.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/prepopulated-search-engines.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-clear-data-on-exit.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-clear-data-on-exit.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-qr-generator.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-qr-generator.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-grab-handle.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-grab-handle.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-close-confirmation.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-close-confirmation.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/keep-expired-flags.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/keep-expired-flags.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-custom-ntp.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-custom-ntp.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-tab-hover-cards.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-tab-hover-cards.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-hide-tab-close-buttons.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-hide-tab-close-buttons.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-disable-tls-grease.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-disable-tls-grease.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-change-http-accept-header.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-change-http-accept-header.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-disabling-link-drag.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-disabling-link-drag.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-hide-extensions-menu.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-hide-extensions-menu.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-hide-fullscreen-exit-ui.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-hide-fullscreen-exit-ui.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-incognito-themes.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-incognito-themes.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flags-for-referrer-customization.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flags-for-referrer-customization.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/default-webrtc-ip-handling-policy.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/default-webrtc-ip-handling-policy.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flags-for-existing-switches.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flags-for-existing-switches.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/first-run-page.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/first-run-page.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-reduce-system-info.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-reduce-system-info.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-remove-client-hints.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-remove-client-hints.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/enable-extra-locales.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/enable-extra-locales.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/remove-pac-size-limit.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/remove-pac-size-limit.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/enable-certificate-transparency-and-add-flag.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/enable-certificate-transparency-and-add-flag.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-spoof-webgl-renderer-info.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-spoof-webgl-renderer-info.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-increase-incognito-storage-quota.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-increase-incognito-storage-quota.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-credits.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-credits.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/disable-ai-search-shortcuts.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/disable-ai-search-shortcuts.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/disable-fedcm-by-default.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/disable-fedcm-by-default.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/bundle-hyphenation-patterns.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/bundle-hyphenation-patterns.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-for-disabling-jit.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-for-disabling-jit.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  },
+  "01-ungoogled/extra/ungoogled-chromium/add-flag-to-hide-window-buttons.patch": {
+    "feature": "ungoogled-chromium: extra/ungoogled-chromium/add-flag-to-hide-window-buttons.patch",
+    "origin": "ungoogled-software/ungoogled-chromium",
+    "version": "159.0.8154.112-1 (f14b2da7fa)",
+    "license": "BSD-3-Clause",
+    "perf_impact": "neutral (opt-in flags or telemetry/service removal)"
+  }
+}
