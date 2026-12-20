@@ -135,3 +135,9 @@
 04-helium/ui/disable-tab-group-editor-footer.patch
 04-helium/ui/add-more-zoom-presets.patch
 04-helium/ui/remove-webui-chrome-logo.patch
+
+# Layer 5: uBlock Origin MV2 & Shields-Style Privacy Defaults
+05-shields-ublock/preinstall-ublock-origin.patch
+05-shields-ublock/enable-https-upgrades-by-default.patch
+05-shields-ublock/disable-privacy-sandbox-by-default.patch
+05-shields-ublock/global-privacy-control.patch

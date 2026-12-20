@@ -1,0 +1,219 @@
+From: Spaceship Browser Authors (adapted from Thorium)
+Subject: Bundle and preinstall uBlock Origin 1.77.4 (MV2) for new profiles
+
+--- a/chrome/browser/resources/component_extension_resources.grd
++++ b/chrome/browser/resources/component_extension_resources.grd
+@@ -68,6 +68,9 @@
+         <include name="IDR_ARC_SUPPORT_ICON_HEADER" file="chromeos/arc_support/images/header.png" type="BINDATA" />
+         <include name="IDR_ARC_SUPPORT_UI_JS" file="chromeos/arc_support/ui.js" type="chrome_html" />
+       </if>
++      <if expr="not is_chromeos">
++        <include name="IDR_SPACESHIP_UBLOCK_ORIGIN_CRX" file="preinstalled_extensions/uBlock0_1.77.4.crx" type="BINDATA" />
++      </if>
+     </includes>
+ 
+     <!-- Game Controls lottie json files -->
+--- a/chrome/browser/extensions/preinstalled_extensions.h
++++ b/chrome/browser/extensions/preinstalled_extensions.h
+@@ -5,8 +5,10 @@
+ #ifndef CHROME_BROWSER_EXTENSIONS_PREINSTALLED_EXTENSIONS_H_
+ #define CHROME_BROWSER_EXTENSIONS_PREINSTALLED_EXTENSIONS_H_
+ 
++#include "base/files/file_path.h"
+ #include "base/memory/raw_ptr.h"
+ #include "base/memory/scoped_refptr.h"
++#include "base/memory/weak_ptr.h"
+ #include "base/values.h"
+ #include "chrome/browser/extensions/external_provider_impl.h"
+ #include "extensions/buildflags/buildflags.h"
+@@ -51,6 +53,8 @@
+   Provider(const Provider&) = delete;
+   Provider& operator=(const Provider&) = delete;
+ 
++  ~Provider() override;
++
+   // ExternalProviderImpl overrides:
+   void VisitRegisteredExtension() override;
+   void SetPrefs(base::DictValue prefs) override;
+@@ -71,6 +75,8 @@
+   // Adds an extension to the provided `prefs`.
+   void AddExtension(const std::string& extension_id, base::DictValue& prefs);
+ 
++  void OnUBlockOriginCrxReady(base::DictValue prefs, base::FilePath crx_path);
++
+   // The associated profile.
+   raw_ptr<Profile> profile_ = nullptr;
+   // Whether default extensions are enabled for the profile.
+@@ -80,6 +86,8 @@
+   // Whether this class should perform a new installation, such as for a
+   // new profile.
+   bool perform_new_installation_ = false;
++
++  base::WeakPtrFactory<Provider> weak_ptr_factory_{this};
+ };
+ 
+ }  // namespace preinstalled_extensions
+--- a/chrome/browser/extensions/preinstalled_extensions.cc
++++ b/chrome/browser/extensions/preinstalled_extensions.cc
+@@ -11,14 +11,18 @@
+ #include <set>
+ #include <string>
+ 
++#include "base/files/file_util.h"
++#include "base/functional/bind.h"
+ #include "base/no_destructor.h"
+ #include "base/strings/string_util.h"
++#include "base/task/thread_pool.h"
+ #include "build/branding_buildflags.h"
+ #include "chrome/browser/extensions/external_loader.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/common/chrome_switches.h"
+ #include "chrome/common/extensions/extension_constants.h"
+ #include "chrome/common/pref_names.h"
++#include "chrome/grit/component_extension_resources.h"
+ #include "components/pref_registry/pref_registry_syncable.h"
+ #include "components/prefs/pref_service.h"
+ #include "components/version_info/version_info.h"
+@@ -28,6 +32,7 @@
+ #include "extensions/common/extension.h"
+ #include "extensions/common/extension_urls.h"
+ #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
++#include "ui/base/resource/resource_bundle.h"
+ 
+ #if BUILDFLAG(ENABLE_PLATFORM_APPS)
+ #include "chrome/browser/web_applications/preinstalled_app_install_features.h"
+@@ -40,6 +45,22 @@
+ 
+ using extensions::mojom::ManifestLocation;
+ 
++// Upstream GitHub CRX signing key ID for gorhill/uBlock 1.77.4.
++constexpr char kUBlockOriginExtensionId[] = "fkgkibajhfbepljeaefdnfnegdcjomkh";
++constexpr char kUBlockOriginVersion[] = "1.77.4";
++
++base::FilePath WriteUBlockOriginCrx(base::FilePath profile_path,
++                                    std::string crx_data) {
++  const base::FilePath directory =
++      profile_path.AppendASCII("Preinstalled Extensions");
++  const base::FilePath path = directory.AppendASCII("uBlock0_1.77.4.crx");
++  if (crx_data.empty() || !base::CreateDirectory(directory) ||
++      !base::WriteFile(path, crx_data)) {
++    return base::FilePath();
++  }
++  return path;
++}
++
+ #if BUILDFLAG(ENABLE_PLATFORM_APPS)
+ // Returns true if the app was a pre-installed app in Chrome 22
+ bool IsOldPreinstalledApp(const std::string& extension_id) {
+@@ -106,16 +127,13 @@
+ void Provider::InitProfileState() {
+   // We decide to install or not install pre-installed extensions based on the
+   // following criteria, from highest priority to lowest priority:
+-  //
+-  // - If the locale is not compatible with the pre-installed extensions, don't
+-  //   install them.
+   // - The kPreinstalledExtensions preferences value in the profile.  This
+   //   value is usually set in the master_preferences file.
+   // - If they have already been installed, don't reinstall them.
+ 
+   preinstalled_extensions_enabled_ =
+-      IsLocaleSupported() && profile_->GetPrefs()->GetString(
+-                                 prefs::kPreinstalledExtensions) == "install";
++      profile_->GetPrefs()->GetString(prefs::kPreinstalledExtensions) ==
++      "install";
+   CHECK(!perform_new_installation_, base::NotFatalUntil::M161);
+ 
+   InstallState state =
+@@ -170,12 +188,13 @@
+                    extensions::mojom::ManifestLocation crx_location,
+                    extensions::mojom::ManifestLocation download_location,
+                    int creation_flags)
+-    : extensions::ExternalProviderImpl(service,
+-                                       base::MakeRefCounted<NullLoader>(),
+-                                       profile,
+-                                       crx_location,
+-                                       download_location,
+-                                       creation_flags),
++    : extensions::ExternalProviderImpl(
++          service,
++          base::MakeRefCounted<NullLoader>(),
++          profile,
++          crx_location,
++          download_location,
++          creation_flags & ~extensions::Extension::FROM_WEBSTORE),
+       profile_(profile) {
+   CHECK(profile, base::NotFatalUntil::M161);
+   // See SetPrefs() below.
+@@ -185,6 +204,8 @@
+   InitProfileState();
+ }
+ 
++Provider::~Provider() = default;
++
+ void Provider::VisitRegisteredExtension() {
+   if (!preinstalled_extensions_enabled_) {
+     // If pre-installed apps aren't enabled for the profile, we short-circuit
+@@ -199,12 +220,22 @@
+ void Provider::SetPrefs(base::DictValue prefs) {
+   CHECK(preinstalled_extensions_enabled_, base::NotFatalUntil::M161);
+ 
++  // Locale restrictions apply only to Chromium's store-provided entries.
++  if (!IsLocaleSupported()) {
++    prefs.clear();
++  }
++  for (auto entry : prefs) {
++    if (entry.second.is_dict()) {
++      entry.second.GetDict().Set("is_from_webstore", true);
++    }
++  }
++
+   // Load a hard-coded list of external extensions. These are not component
+   // extensions; they are installed from the webstore and don't get access to
+   // component only APIs. Must be used with ManifestLocation::kInternal to allow
+   // CWS to download certain extensions.
+ #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
+-  if (perform_new_installation_) {
++  if (perform_new_installation_ && IsLocaleSupported()) {
+     AddExtension(extension_misc::kDocsOfflineExtensionId, prefs);
+   }
+ #endif  // BUILDFLAG(GOOGLE_CHROME_BRANDING)
+@@ -274,11 +305,39 @@
+   }
+ #endif  // BUILDFLAG(ENABLE_PLATFORM_APPS)
+ 
++  // Only a newly created profile gets bundled uBlock Origin.
++  if (perform_new_installation_) {
++    base::ThreadPool::PostTaskAndReplyWithResult(
++        FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
++        base::BindOnce(
++            &WriteUBlockOriginCrx, profile_->GetPath(),
++            ui::ResourceBundle::GetSharedInstance().LoadDataResourceString(
++                IDR_SPACESHIP_UBLOCK_ORIGIN_CRX)),
++        base::BindOnce(&Provider::OnUBlockOriginCrxReady,
++                       weak_ptr_factory_.GetWeakPtr(), std::move(prefs)));
++    return;
++  }
++
++  ExternalProviderImpl::SetPrefs(std::move(prefs));
++}
++
++void Provider::OnUBlockOriginCrxReady(base::DictValue prefs,
++                                      base::FilePath crx_path) {
++  if (!crx_path.empty()) {
++    base::DictValue extension;
++    extension.Set("external_crx", crx_path.AsUTF8Unsafe());
++    extension.Set("external_version", kUBlockOriginVersion);
++    prefs.Set(kUBlockOriginExtensionId, std::move(extension));
++  } else {
++    profile_->GetPrefs()->SetInteger(prefs::kPreinstalledExtensionsInstallState,
++                                     kUnknown);
++  }
+   ExternalProviderImpl::SetPrefs(std::move(prefs));
+ }
+ 
+ void Provider::AddExtension(const std::string& extension_id,
+                             base::DictValue& prefs) {
++  prefs.SetByDottedPath(extension_id + ".is_from_webstore", true);
+   prefs.SetByDottedPath(extension_id + ".external_update_url",
+                         extension_urls::GetWebstoreUpdateUrl().spec());
+ }

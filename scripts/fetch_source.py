@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 USER_AGENT = "spaceship-browser-fetch/1.0"
 UBLOCK_VERSION = "1.77.4"
 UBLOCK_CRX_URL = f"https://github.com/gorhill/uBlock/releases/download/{UBLOCK_VERSION}/uBlock0_{UBLOCK_VERSION}.chromium.crx"
+UBLOCK_CRX_SHA256 = "a61935b3d43bb6cae673aadb1f3ed25a26b6dcfa2b875d7b2fc97d8dafe2c807"
 KAGI_BANGS_URL = "https://raw.githubusercontent.com/kagisearch/bangs/main/data/bangs.json"
 
 
@@ -126,9 +127,11 @@ def fetch_pgo(src_dir: pathlib.Path) -> None:
 def fetch_deps(cache_dir: pathlib.Path, src_dir: pathlib.Path) -> None:
     crx_dest = src_dir / "chrome" / "browser" / "resources" / "preinstalled_extensions" / f"uBlock0_{UBLOCK_VERSION}.crx"
     crx_cache = cache_dir / f"uBlock0_{UBLOCK_VERSION}.chromium.crx"
-    if not crx_cache.exists():
+    if not crx_cache.exists() or sha256_file(crx_cache) != UBLOCK_CRX_SHA256:
         print(f"Downloading uBlock Origin CRX {UBLOCK_VERSION}")
         download(UBLOCK_CRX_URL, crx_cache)
+    if sha256_file(crx_cache) != UBLOCK_CRX_SHA256:
+        raise RuntimeError(f"uBlock CRX SHA-256 mismatch: {sha256_file(crx_cache)} != {UBLOCK_CRX_SHA256}")
     magic = crx_cache.read_bytes()[:4]
     if magic != b"Cr24":
         raise RuntimeError(f"Invalid CRX header {magic!r} for {crx_cache}")

@@ -11,7 +11,7 @@
 - [x] Phase 2.4: Layer 2 — Performance optimizations (`patches/02-performance/`)
 - [x] Phase 2.5: Layer 3 — Zero-cost hardening (`patches/03-hardening/`)
 - [x] Phase 2.6: Layer 4 — Helium offline bangs & UI (`patches/04-helium/`)
-- [ ] Phase 2.7: Layer 5 — uBlock Origin MV2 & Shields privacy (`patches/05-shields-ublock/`)
+- [x] Phase 2.7: Layer 5 — uBlock Origin MV2 & Shields privacy (`patches/05-shields-ublock/`)
 - [ ] Phase 2.8: Pending CI workflows in `ci-pending/` & push to GitHub
 - [ ] Phase 3.1: Activate `.github/workflows/` & green `validate.yml`
 - [ ] Phase 3.2: Full chained build & GitHub Release tarball (`x86-64-v2`)
@@ -19,7 +19,7 @@
 
 ## Verification Matrix
 - Scripts syntax (`py_compile`): **VERIFIED (local)**
-- Patch manifest & diff validation (`validate_patches.py`): **UNVERIFIED**
+- Patch manifest & diff validation (`validate_patches.py`): **VERIFIED (local, 134 patches)**
 - Patch application + `gn gen` (`validate.yml`): **UNVERIFIED**
 - Full chained build & link (`build.yml`): **UNVERIFIED**
 - Release smoke test & packaging: **UNVERIFIED**

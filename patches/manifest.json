@@ -908,5 +908,33 @@
     "version": "0.23.4 (e90dedf85e)",
     "license": "GPL-3.0",
     "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "05-shields-ublock/preinstall-ublock-origin.patch": {
+    "feature": "Bundle and preinstall uBlock Origin 1.77.4 (MV2) CRX for new profiles",
+    "origin": "Spaceship Browser (adapted from Alex313031/Thorium)",
+    "version": "159.0.8154.112 / uBlock 1.77.4",
+    "license": "BSD-3-Clause (patch) + GPL-3.0 (bundled uBlock Origin CRX)",
+    "perf_impact": "positive (ad/tracker blocking reduces network, layout & JS execution overhead)"
+  },
+  "05-shields-ublock/enable-https-upgrades-by-default.patch": {
+    "feature": "Enable HTTPS-First Balanced Mode by default",
+    "origin": "Spaceship Browser",
+    "version": "159.0.8154.112",
+    "license": "BSD-3-Clause",
+    "perf_impact": "zero runtime perf cost"
+  },
+  "05-shields-ublock/disable-privacy-sandbox-by-default.patch": {
+    "feature": "Disable Privacy Sandbox Related Website Sets by default",
+    "origin": "Spaceship Browser",
+    "version": "159.0.8154.112",
+    "license": "BSD-3-Clause",
+    "perf_impact": "zero or slight positive perf (disables ad-tech background sets)"
+  },
+  "05-shields-ublock/global-privacy-control.patch": {
+    "feature": "Enable Global Privacy Control (Sec-GPC: 1) by default via Universal Opt-Out",
+    "origin": "Spaceship Browser",
+    "version": "159.0.8154.112",
+    "license": "BSD-3-Clause",
+    "perf_impact": "zero runtime perf cost"
   }
 }
