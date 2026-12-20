@@ -119,3 +119,19 @@
 03-hardening/disable-global-shortcuts-portal.patch
 03-hardening/clear-windowname-property-across-contexts.patch
 03-hardening/add-cross-origin-referrer-clearing-feature.patch
+
+# Layer 4: Helium Offline Bangs (BSD-3-Clause + MIT) & UI (GPL-3.0)
+04-helium/offline-search-bangs.patch
+04-helium/core/memory-saving-by-default.patch
+04-helium/core/disable-user-education-nags.patch
+04-helium/core/disable-annoying-infobars.patch
+04-helium/core/close-tabs-to-left.patch
+04-helium/core/copy-url-tab-context-menu.patch
+04-helium/core/mute-tab-context-menu.patch
+04-helium/ui/remove-toolbar-dividers.patch
+04-helium/ui/enable-fluent-scrollbar.patch
+04-helium/ui/compact-profile-menu.patch
+04-helium/ui/generate-standard-qr-codes.patch
+04-helium/ui/disable-tab-group-editor-footer.patch
+04-helium/ui/add-more-zoom-presets.patch
+04-helium/ui/remove-webui-chrome-logo.patch

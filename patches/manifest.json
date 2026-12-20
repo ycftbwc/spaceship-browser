@@ -810,5 +810,103 @@
     "version": "live (83aec3c7ab)",
     "license": "Apache-2.0",
     "perf_impact": "zero runtime perf cost"
+  },
+  "04-helium/offline-search-bangs.patch": {
+    "feature": "100% offline Kagi search bangs (!g, !w, !gh, etc.) via constexpr binary search",
+    "origin": "Spaceship Browser (data from kagisearch/bangs)",
+    "version": "159.0.8154.112 / kagisearch/bangs main",
+    "license": "BSD-3-Clause (patch) + MIT (kagisearch/bangs data)",
+    "perf_impact": "zero startup cost (.rodata table), O(log N) only on !-prefix queries"
+  },
+  "04-helium/core/memory-saving-by-default.patch": {
+    "feature": "Helium: Enable Memory Saver mode by default",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/core/disable-user-education-nags.patch": {
+    "feature": "Helium: Disable user education promo nags",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/core/disable-annoying-infobars.patch": {
+    "feature": "Helium: Disable annoying startup/default-browser infobars",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/core/close-tabs-to-left.patch": {
+    "feature": "Helium: Add Close Tabs to the Left context menu item",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/core/copy-url-tab-context-menu.patch": {
+    "feature": "Helium: Add Copy URL to tab context menu",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/core/mute-tab-context-menu.patch": {
+    "feature": "Helium: Add Mute Tab to tab context menu",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/remove-toolbar-dividers.patch": {
+    "feature": "Helium: Remove unnecessary toolbar dividers",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/enable-fluent-scrollbar.patch": {
+    "feature": "Helium: Enable Fluent overlay scrollbars on Linux",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/compact-profile-menu.patch": {
+    "feature": "Helium: Compact profile menu layout",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/generate-standard-qr-codes.patch": {
+    "feature": "Helium: Generate standard QR codes without Dino overlay",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/disable-tab-group-editor-footer.patch": {
+    "feature": "Helium: Remove tab group editor promo footer",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/add-more-zoom-presets.patch": {
+    "feature": "Helium: Add additional zoom percentage presets",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
+  },
+  "04-helium/ui/remove-webui-chrome-logo.patch": {
+    "feature": "Helium: Remove Chrome branding logo from WebUI drawer/toolbar",
+    "origin": "imputnet/helium",
+    "version": "0.23.4 (e90dedf85e)",
+    "license": "GPL-3.0",
+    "perf_impact": "neutral or positive (memory-saving-by-default reduces idle tab RAM)"
   }
 }

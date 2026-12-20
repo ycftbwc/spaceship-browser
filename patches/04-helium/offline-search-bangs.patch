@@ -1,0 +1,129 @@
+From: Spaceship Browser Authors
+Subject: Add 100% offline Kagi search bangs via O(log N) constexpr lookup in TemplateURLService
+
+--- a/components/search_engines/BUILD.gn
++++ b/components/search_engines/BUILD.gn
+@@ -45,6 +45,7 @@
+     "search_host_to_urls_map.h",
+     "search_terms_data.cc",
+     "search_terms_data.h",
++    "spaceship_offline_bangs_data.h",
+     "template_url.cc",
+     "template_url.h",
+     "template_url_data.cc",
+--- a/components/search_engines/template_url_service.h
++++ b/components/search_engines/template_url_service.h
+@@ -35,6 +35,7 @@
+ #include "components/search_engines/keyword_web_data_service.h"
+ #include "components/search_engines/search_host_to_urls_map.h"
+ #include "components/search_engines/search_terms_data.h"
++#include "components/search_engines/spaceship_offline_bangs_data.h"
+ #include "components/search_engines/template_url.h"
+ #include "components/search_engines/template_url_starter_pack_data.h"
+ #include "components/sync/model/sync_change.h"
+@@ -1105,6 +1106,12 @@
+   std::unique_ptr<TemplateUrlServiceAndroid> template_url_service_android_;
+ #endif
+ 
++  TemplateURL* GetOrCreateOfflineBang(
++      const spaceship_bangs::OfflineBang& bang) const;
++
++  mutable std::map<std::string, std::unique_ptr<TemplateURL>>
++      offline_bang_cache_;
++
+   base::WeakPtrFactory<TemplateURLService> weak_ptr_factory_{this};
+ };
+ 
+--- a/components/search_engines/template_url_service.cc
++++ b/components/search_engines/template_url_service.cc
+@@ -762,6 +762,39 @@
+       turls->push_back(i->second);
+     }
+   }
++
++  if (prefix.size() >= 2 && prefix[0] == u'!') {
++    std::string query;
++    if (base::UTF16ToUTF8(prefix.data() + 1, prefix.size() - 1, &query)) {
++      std::string lower = base::ToLowerASCII(query);
++      auto it = std::lower_bound(
++          spaceship_bangs::kOfflineBangs.begin(),
++          spaceship_bangs::kOfflineBangs.end(), lower,
++          [](const spaceship_bangs::OfflineBang& b, const std::string& key) {
++            return b.trigger < key;
++          });
++      std::vector<const spaceship_bangs::OfflineBang*> matches;
++      for (; it != spaceship_bangs::kOfflineBangs.end() &&
++             it->trigger.starts_with(lower);
++           ++it) {
++        matches.push_back(&(*it));
++        if (matches.size() >= 32) {
++          break;
++        }
++      }
++      std::sort(matches.begin(), matches.end(),
++                [](const auto* a, const auto* b) {
++                  if (a->trigger.size() != b->trigger.size()) {
++                    return a->trigger.size() < b->trigger.size();
++                  }
++                  return a->trigger < b->trigger;
++                });
++      constexpr size_t kMaxOfflineMatches = 5;
++      for (size_t i = 0; i < matches.size() && i < kMaxOfflineMatches; ++i) {
++        turls->push_back(GetOrCreateOfflineBang(*matches[i]));
++      }
++    }
++  }
+ }
+ 
+ TemplateURL* TemplateURLService::GetTemplateURLForKeyword(
+@@ -785,6 +817,23 @@
+         ->second;
+   }
+ 
++  if (keyword.size() >= 2 && keyword[0] == u'!') {
++    std::string key;
++    if (base::UTF16ToUTF8(keyword.data() + 1, keyword.size() - 1, &key)) {
++      std::string lower = base::ToLowerASCII(key);
++      auto it = std::lower_bound(
++          spaceship_bangs::kOfflineBangs.begin(),
++          spaceship_bangs::kOfflineBangs.end(), lower,
++          [](const spaceship_bangs::OfflineBang& b, const std::string& k) {
++            return b.trigger < k;
++          });
++      if (it != spaceship_bangs::kOfflineBangs.end() &&
++          it->trigger == lower) {
++        return GetOrCreateOfflineBang(*it);
++      }
++    }
++  }
++
+   return loaded_ ? nullptr
+                  : pre_loading_providers_->GetTemplateURLForKeyword(keyword);
+ }
+@@ -3713,6 +3761,26 @@
+       prefs, base::BindRepeating(&TemplateURLService::EnterpriseSearchChanged,
+                                  base::Unretained(this)));
+ #else
+   return nullptr;
+ #endif
+ }
++
++TemplateURL* TemplateURLService::GetOrCreateOfflineBang(
++    const spaceship_bangs::OfflineBang& bang) const {
++  std::string key(bang.trigger);
++  auto it = offline_bang_cache_.find(key);
++  if (it != offline_bang_cache_.end()) {
++    return it->second.get();
++  }
++  TemplateURLData data;
++  data.SetShortName(base::UTF8ToUTF16(bang.name));
++  data.SetKeyword(u"!" + base::UTF8ToUTF16(bang.trigger));
++  data.SetURL(std::string(bang.url_template));
++  data.safe_for_autoreplace = false;
++  data.GenerateSyncGUID();
++  data.is_active = TemplateURLData::ActiveStatus::kTrue;
++  auto turl = std::make_unique<TemplateURL>(data);
++  TemplateURL* raw = turl.get();
++  offline_bang_cache_.emplace(std::move(key), std::move(turl));
++  return raw;
++}
