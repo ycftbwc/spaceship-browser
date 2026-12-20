@@ -1,0 +1,66 @@
+# Spaceship Browser Base GN Configuration (Chromium 159.0.8154.112, Linux x86_64)
+# Priority rule: Performance > Security > Privacy
+
+target_os = "linux"
+target_cpu = "x64"
+
+# Official release build, zero debug/symbol overhead
+is_official_build = true
+is_debug = false
+dcheck_always_on = false
+is_component_build = false
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+exclude_unwind_tables = true
+treat_warnings_as_errors = false
+
+# Pinned Chromium Clang + LLD + ICF + ThinLTO + Upstream PGO
+is_clang = true
+clang_use_chrome_plugins = false
+use_lld = true
+use_icf = true
+use_thin_lto = true
+thin_lto_enable_optimizations = true
+thin_lto_enable_cache = false
+chrome_pgo_phase = 2
+use_text_section_splitting = true
+optimize_webui = true
+enable_resource_allowlist_generation = false
+
+# Performance-first security overrides (CFI & BackupRefPtr disabled; see DECISIONS.md)
+is_cfi = false
+use_cfi_icall = false
+use_cfi_cast = false
+use_cfi_diag = false
+enable_backup_ref_ptr_support = false
+
+# V8 max execution throughput
+v8_enable_fast_torque = true
+v8_enable_builtins_optimization = true
+v8_enable_maglev = true
+v8_enable_turbofan = true
+v8_enable_wasm_simd256_revec = true
+use_v8_context_snapshot = true
+
+# Degoogling & stripped Google services
+disable_fieldtrial_testing_config = true
+enable_hangout_services_extension = false
+enable_mdns = false
+enable_remoting = false
+enable_reporting = false
+enable_service_discovery = false
+safe_browsing_mode = 0
+use_official_google_api_keys = false
+use_unofficial_version_number = false
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+use_kerberos = false
+enable_pdf_save_to_drive = false
+
+# Linux media & codecs
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+use_vaapi = true
+enable_widevine = true

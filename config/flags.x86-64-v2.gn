@@ -1,0 +1,2 @@
+# Baseline x86-64-v2 ISA (SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CMPXCHG16B)
+spaceship_x86_isa = "x86-64-v2"

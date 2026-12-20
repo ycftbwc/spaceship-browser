@@ -1,0 +1,2 @@
+# Optional x86-64-v3 ISA (AVX, AVX2, BMI1, BMI2, FMA, F16C, LZCNT, MOVBE)
+spaceship_x86_isa = "x86-64-v3"
