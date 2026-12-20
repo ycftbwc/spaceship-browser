@@ -1,0 +1,11 @@
+build/
+dist/
+out/
+*.tar.xz
+*.tar.zst
+*.sha256
+*.profdata
+__pycache__/
+*.pyc
+.venv/
+/tmp/

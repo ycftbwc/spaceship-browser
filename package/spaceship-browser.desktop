@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Spaceship Browser
+GenericName=Web Browser
+Comment=Performance-tuned soft fork of Chromium
+Exec=spaceship-browser %U
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
