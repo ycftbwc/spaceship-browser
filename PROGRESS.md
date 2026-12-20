@@ -1,7 +1,7 @@
 # Spaceship Browser — Progress Tracker
 
 ## Current Phase
-- **Phase 2** (Writing repo, build config, patch layers, and pending CI workflows without triggering CI).
+- **Phase 3** (Writing repo, build config, patch layers, and pending CI workflows without triggering CI).
 
 ## Step Status
 - [x] Phase 1: Research & version pin (`159.0.8154.112`)
