@@ -1,0 +1,106 @@
+name: Headless Benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      spaceship_tag:
+        description: "Spaceship Browser release tag for x86-64-v2"
+        required: true
+        type: string
+      v3_tag:
+        description: "Optional Spaceship Browser release tag for x86-64-v3"
+        required: false
+        default: ""
+      reference_tag:
+        description: "ungoogled-chromium-portablelinux tag to benchmark against"
+        required: false
+        default: "159.0.8154.112-1"
+      runs:
+        description: "Number of runs per suite"
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install runtime dependencies for headless Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xz-utils libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0
+
+      - name: Download Spaceship Browser and Reference Builds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, urllib.request
+
+          def dl_release_asset(repo, tag, suffix, out_dir):
+              url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
+              req = urllib.request.Request(url, headers={
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "spaceship-bench",
+              })
+              rel = json.loads(urllib.request.urlopen(req, timeout=30).read())
+              for a in rel.get("assets", []):
+                  if a["name"].endswith(suffix):
+                      out_dir.mkdir(parents=True, exist_ok=True)
+                      arc = out_dir / a["name"]
+                      print(f"Downloading {a['browser_download_url']}")
+                      urllib.request.urlretrieve(a["browser_download_url"], arc)
+                      subprocess.run(["tar", "-xf", str(arc), "-C", str(out_dir)], check=True)
+                      return
+              raise RuntimeError(f"No asset ending with {suffix} in {repo}@{tag}")
+
+          dl_release_asset(os.environ["GITHUB_REPOSITORY"], "${{ inputs.spaceship_tag }}", ".tar.xz", pathlib.Path("/tmp/bins/spaceship-v2"))
+          v3_tag = "${{ inputs.v3_tag }}".strip()
+          if v3_tag:
+              dl_release_asset(os.environ["GITHUB_REPOSITORY"], v3_tag, ".tar.xz", pathlib.Path("/tmp/bins/spaceship-v3"))
+          dl_release_asset("ungoogled-software/ungoogled-chromium-portablelinux", "${{ inputs.reference_tag }}", "-x86_64_linux.tar.xz", pathlib.Path("/tmp/bins/reference"))
+          PY
+
+      - name: Fetch WebKit Speedometer 3, JetStream 2, and MotionMark 1.3
+        run: |
+          mkdir -p /tmp/suites
+          git clone --depth 1 https://github.com/WebKit/Speedometer.git /tmp/suites/speedometer
+          if [ -f /tmp/suites/speedometer/package.json ]; then
+            (cd /tmp/suites/speedometer && npm ci --silent && npm run build --if-present || true)
+          fi
+          git clone --depth 1 https://github.com/WebKit/JetStream.git /tmp/suites/jetstream
+          git clone --depth 1 --branch release/MotionMark1.3.3 https://github.com/WebKit/MotionMark.git /tmp/suites/motionmark
+
+      - name: Run benchmarks
+        run: |
+          V2_BIN=$(find /tmp/bins/spaceship-v2 -type f -name chrome | head -n 1)
+          REF_BIN=$(find /tmp/bins/reference -type f -name chrome | head -n 1)
+          ARGS=(
+            --suites-dir /tmp/suites
+            --target "spaceship-x86-64-v2=${V2_BIN}"
+            --target "reference-ungoogled=${REF_BIN}"
+            --runs "${{ inputs.runs }}"
+            --out-json benchmarks/results.json
+            --out-md benchmarks/results.md
+          )
+          if [ -d /tmp/bins/spaceship-v3 ]; then
+            V3_BIN=$(find /tmp/bins/spaceship-v3 -type f -name chrome | head -n 1)
+            ARGS+=(--target "spaceship-x86-64-v3=${V3_BIN}")
+          fi
+          python3 scripts/run_benchmarks.py "${ARGS[@]}"
+          cat benchmarks/results.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: benchmarks/
+          retention-days: 30

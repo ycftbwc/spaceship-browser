@@ -1,0 +1,63 @@
+name: Validate Patches and GN Config
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Python scripts and patch manifest
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 scripts/validate_patches.py
+
+      - name: Free runner disk space
+        run: bash scripts/ci_cleanup.sh 0
+
+      - name: Install host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            zstd xz-utils patch pkg-config python3-setuptools
+
+      - name: Fetch prepared Chromium source and dependencies
+        run: |
+          python3 scripts/fetch_source.py --source-mode prepared --deps
+
+      - name: Apply pruning, patches, domain substitution, and offline bangs
+        run: |
+          python3 scripts/apply_patches.py
+
+      - name: Validate GN configuration (x86-64-v2 and x86-64-v3)
+        run: |
+          python3 scripts/write_gn_args.py --isa x86-64-v2 --no-pgo --out-dir out/v2
+          python3 scripts/write_gn_args.py --isa x86-64-v3 --no-pgo --out-dir out/v3
+          cd build/src
+          ./buildtools/linux64/gn gen out/v2 --fail-on-unused-args
+          ./buildtools/linux64/gn gen out/v3 --fail-on-unused-args
+          ./third_party/ninja/ninja -C out/v2 -t query chrome | head -n 40
+
+      - name: Write validation summary
+        if: always()
+        run: |
+          {
+            echo "### Spaceship Validation Summary"
+            echo "- Chromium Version: \`$(cat CHROMIUM_VERSION)\`"
+            echo "- Patches Validated: \`$(grep -cve '^\s*$\|^\s*#' patches/series)\`"
+            echo "- GN Configs: \`x86-64-v2\` & \`x86-64-v3\` (\`--fail-on-unused-args\`)"
+          } >> "$GITHUB_STEP_SUMMARY"

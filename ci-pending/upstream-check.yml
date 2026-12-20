@@ -1,0 +1,95 @@
+name: Upstream Chromium Release Check
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_version:
+        description: "Optional Chromium version to test instead of latest stable"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check latest Chromium Stable Linux release
+        id: ver
+        run: |
+          if [ -n "${{ inputs.force_version }}" ]; then
+            LATEST="${{ inputs.force_version }}"
+            CUR="$(cat CHROMIUM_VERSION)"
+            echo "current=${CUR}" >> "$GITHUB_OUTPUT"
+            echo "latest=${LATEST}" >> "$GITHUB_OUTPUT"
+            echo "update_available=true" >> "$GITHUB_OUTPUT"
+          else
+            INFO=$(python3 scripts/update_upstream.py --check)
+            echo "check=${INFO}"
+            echo "current=$(echo "$INFO" | python3 -c 'import sys,json;print(json.load(sys.stdin)["current"])')" >> "$GITHUB_OUTPUT"
+            echo "latest=$(echo "$INFO" | python3 -c 'import sys,json;print(json.load(sys.stdin)["latest"])')" >> "$GITHUB_OUTPUT"
+            echo "update_available=$(echo "$INFO" | python3 -c 'import sys,json;print(str(json.load(sys.stdin)["update_available"]).lower())')" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Free runner disk space
+        if: steps.ver.outputs.update_available == 'true'
+        run: bash scripts/ci_cleanup.sh 0
+
+      - name: Fetch official Chromium tarball and test patch series
+        if: steps.ver.outputs.update_available == 'true'
+        id: test_apply
+        continue-on-error: true
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends xz-utils patch
+          python3 scripts/fetch_source.py --version "${{ steps.ver.outputs.latest }}" --source-mode official --deps
+          set +e
+          python3 scripts/apply_patches.py --continue-on-error --failures-out /tmp/patch_failures.json
+          rc=$?
+          set -e
+          echo "patch_rc=${rc}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update issue if patches fail on new Chromium version
+        if: steps.ver.outputs.update_available == 'true' && steps.test_apply.outputs.patch_rc != '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GITHUB_TOKEN"]
+          ver = "${{ steps.ver.outputs.latest }}"
+          cur = "${{ steps.ver.outputs.current }}"
+          failures = json.load(open("/tmp/patch_failures.json"))
+          body_lines = [
+              f"Upstream Chromium Stable Linux updated from `{cur}` to `{ver}`.",
+              "",
+              f"**{len(failures)} patch(es) failed to apply cleanly:**",
+              "",
+          ]
+          for f in failures:
+              body_lines.append(f"- `{f['patch']}`")
+          body = "\n".join(body_lines)
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/issues",
+              data=json.dumps({
+                  "title": f"Upstream Chromium {ver}: {len(failures)} patch(es) need updating",
+                  "body": body,
+              }).encode(),
+              method="POST",
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("Created issue:", r.status)
+          PY

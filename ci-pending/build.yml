@@ -1,0 +1,451 @@
+name: Full Chained Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      isa:
+        description: "Target x86-64 ISA baseline"
+        type: choice
+        options:
+          - x86-64-v2
+          - x86-64-v3
+        default: x86-64-v2
+      fallback_rung:
+        description: "Build configuration rung (0=Full PGO+ThinLTO, 1=2-job ThinLTO, 2=Limited ThinLTO, 3=PGO no LTO)"
+        type: choice
+        options:
+          - "0"
+          - "1"
+          - "2"
+          - "3"
+        default: "0"
+      publish_release:
+        description: "Publish GitHub Release with release tarball"
+        type: boolean
+        default: true
+      release_tag:
+        description: "Optional custom release tag (defaults to v<CHROMIUM_VERSION>-<REVISION>-<isa>)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  STATE_TAG: ci-state-${{ github.run_id }}
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate patches and prepare source tree
+        run: |
+          python3 scripts/validate_patches.py
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 0
+          python3 scripts/write_gn_args.py --isa "${{ inputs.isa }}" --fallback-rung "${{ inputs.fallback_rung }}"
+          cd build/src
+          ./buildtools/linux64/gn gen out/Default --fail-on-unused-args
+      - name: Upload initial out/Default state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/ci_state.py upload \
+            --repo "${{ github.repository }}" \
+            --tag "${STATE_TAG}" \
+            --path build/src/out/Default
+
+  compile_01:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 01
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_02:
+    needs: compile_01
+    if: needs.compile_01.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 02
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_03:
+    needs: compile_02
+    if: needs.compile_02.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 03
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_04:
+    needs: compile_03
+    if: needs.compile_03.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 04
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_05:
+    needs: compile_04
+    if: needs.compile_04.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 05
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_06:
+    needs: compile_05
+    if: needs.compile_05.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 06
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_07:
+    needs: compile_06
+    if: needs.compile_06.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 07
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_08:
+    needs: compile_07
+    if: needs.compile_07.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 08
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_09:
+    needs: compile_08
+    if: needs.compile_08.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 09
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  compile_10:
+    needs: compile_09
+    if: needs.compile_09.outputs.status == 'running'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      status: ${{ steps.compile.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and restore build state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
+          bash scripts/ci_prep_source.sh 16
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Compile slice 10
+        id: compile
+        run: bash scripts/ci_compile.sh build/src out/Default 16500
+      - name: Save build state
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_state.py upload --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out/Default
+
+  link:
+    needs: [prep, compile_01, compile_02, compile_03, compile_04, compile_05, compile_06, compile_07, compile_08, compile_09, compile_10]
+    if: >-
+      !cancelled() && !failure() && (
+        needs.compile_01.outputs.status == 'compiled' ||
+        needs.compile_02.outputs.status == 'compiled' ||
+        needs.compile_03.outputs.status == 'compiled' ||
+        needs.compile_04.outputs.status == 'compiled' ||
+        needs.compile_05.outputs.status == 'compiled' ||
+        needs.compile_06.outputs.status == 'compiled' ||
+        needs.compile_07.outputs.status == 'compiled' ||
+        needs.compile_08.outputs.status == 'compiled' ||
+        needs.compile_09.outputs.status == 'compiled' ||
+        needs.compile_10.outputs.status == 'compiled'
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source with 24 GB swap and restore compiled state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh
+          bash scripts/ci_prep_source.sh 24
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+      - name: Isolated ThinLTO link of chrome
+        run: |
+          T0=$(date +%s)
+          NINJA="build/src/third_party/ninja/ninja"
+          [ -x "$NINJA" ] || NINJA="$(command -v ninja)"
+          /usr/bin/time -v "$NINJA" -C build/src/out/Default -j 2 chrome
+          T1=$(date +%s)
+          echo "LINK_SECONDS=$((T1 - T0))" >> "$GITHUB_ENV"
+      - name: Package release tarball and smoke test
+        run: |
+          python3 scripts/package_tarball.py --isa "${{ inputs.isa }}"
+          mkdir -p /tmp/smoke_test
+          tar -xf dist/spaceship-browser-*.tar.xz -C /tmp/smoke_test
+          PKG_DIR=$(find /tmp/smoke_test -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          "${PKG_DIR}/spaceship-browser" --version
+          "${PKG_DIR}/spaceship-browser" --headless=new --no-sandbox --dump-dom "data:text/html,<h1>spaceship-ok</h1>" | grep -q "spaceship-ok"
+          echo "Smoke test passed!"
+      - name: Upload release tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spaceship-browser-${{ inputs.isa }}
+          path: |
+            dist/*.tar.xz
+            dist/*.sha256
+            dist/metrics.json
+          retention-days: 14
+      - name: Write build and size summary
+        if: always()
+        run: |
+          {
+            echo "### Spaceship Link & Package Summary"
+            echo "- ISA: \`${{ inputs.isa }}\`"
+            echo "- Fallback Rung: \`${{ inputs.fallback_rung }}\`"
+            echo "- Link Duration (s): \`${LINK_SECONDS:-N/A}\`"
+            if [ -f dist/metrics.json ]; then
+              echo '```json'
+              cat dist/metrics.json
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    needs: [prep, link]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cleanup temporary CI state draft release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/ci_state.py cleanup --repo "${{ github.repository }}" --tag "${STATE_TAG}" || true
+      - name: Download built release artifact
+        if: ${{ needs.link.result == 'success' && inputs.publish_release }}
+        uses: actions/download-artifact@v4
+        with:
+          name: spaceship-browser-${{ inputs.isa }}
+          path: dist
+      - name: Publish GitHub Release
+        if: ${{ needs.link.result == 'success' && inputs.publish_release }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GITHUB_TOKEN"]
+          ver = pathlib.Path("CHROMIUM_VERSION").read_text().strip()
+          rev = pathlib.Path("REVISION").read_text().strip()
+          isa = "${{ inputs.isa }}"
+          tag = "${{ inputs.release_tag }}".strip() or f"v{ver}-{rev}-{isa}"
+          metrics = json.loads(pathlib.Path("dist/metrics.json").read_text())
+          body = (
+              f"Spaceship Browser `{ver}-{rev}` (`{isa}`)\n\n"
+              f"- Tarball: `{metrics['tarball']}` ({metrics['tarball_bytes'] / (1024*1024):.1f} MiB)\n"
+              f"- Unpacked size: {metrics['unpacked_bytes'] / (1024*1024):.1f} MiB\n"
+              f"- `chrome` binary: {metrics['chrome_binary_bytes'] / (1024*1024):.1f} MiB\n"
+              f"- SHA-256: `{metrics['sha256']}`\n"
+              f"- Fallback rung: `${{ inputs.fallback_rung }}`\n"
+          )
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases",
+              data=json.dumps({
+                  "tag_name": tag,
+                  "name": f"Spaceship Browser {ver}-{rev} ({isa})",
+                  "body": body,
+                  "draft": False,
+                  "prerelease": False,
+              }).encode(),
+              method="POST",
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              rel = json.loads(r.read())
+          upload_base = rel["upload_url"].split("{", 1)[0]
+          for asset in sorted(pathlib.Path("dist").iterdir()):
+              if asset.is_file():
+                  with open(asset, "rb") as f:
+                      ureq = urllib.request.Request(
+                          f"{upload_base}?name={asset.name}",
+                          data=f,
+                          method="POST",
+                          headers={
+                              "Authorization": f"Bearer {token}",
+                              "Accept": "application/vnd.github+json",
+                              "Content-Type": "application/octet-stream",
+                              "Content-Length": str(asset.stat().st_size),
+                          },
+                      )
+                      with urllib.request.urlopen(ureq, timeout=600) as ur:
+                          print("Uploaded", asset.name, ur.status)
+          PY
