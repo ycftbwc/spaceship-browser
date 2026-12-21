@@ -5,11 +5,10 @@
 
 ## Active CI Run
 - **Workflow**: `.github/workflows/build.yml`
-- **Run ID**: `50651165617` (`https://github.com/ycftbwc/spaceship-browser/actions/runs/50651165617`)
-- **Commit**: `d015f41`
-- **Config**: `isa=x86-64-v2`, `fallback_rung=0` (Official + Upstream PGO + Full ThinLTO), `publish_release=true`
-- **Prep Job**: `156292825700` completed/success (5m06s)
-- **Compile Slice 01**: `156295174624` started at `2026-12-20T16:42:38Z`
+- **Run ID**: `50740401238` (`https://github.com/ycftbwc/spaceship-browser/actions/runs/50740401238`)
+- **Commit**: `4c79f02`
+- **Config**: `isa=x86-64-v2`, `fallback_rung=0` (Official + Upstream PGO + Full ThinLTO + `-O3`), `publish_release=true`
+- **Previous Run (`50651165617`)**: Compiled with 0 C++ errors in 2 slices (`7h 51m`) and ThinLTO linked `chrome` in `24m 41s` (`11.51 GB` peak RSS); failed only on `xdg-mime` in `package_tarball.py` (fixed in `4c79f02`).
 
 ## Step Status
 - [x] Phase 1: Research & version pin (`159.0.8154.112`)
@@ -29,11 +28,11 @@
 - Scripts syntax (`py_compile`): **VERIFIED (local)**
 - Patch manifest & diff validation (`validate_patches.py`): **VERIFIED (local, 134 patches)**
 - Patch application + `gn gen` (`validate.yml`): **VERIFIED (run 50649613506, 134/134 patches + v2/v3 gn gen)**
-- Full chained build & link (`build.yml`): **IN PROGRESS (run 50651165617)**
+- Full chained build & link (`build.yml`): **IN PROGRESS (run 50740401238; Rung 0 compile+ThinLTO link already proved in 50651165617)**
 - Release smoke test & packaging: **UNVERIFIED**
 - Headless benchmarks (`benchmark.yml`): **UNVERIFIED**
 
-## Resume Instructions (After `build.yml` `50651165617` Completes)
-1. Inspect `build.yml` run `50651165617` outcome via GitHub REST API (`repos/ycftbwc/spaceship-browser/actions/runs/50651165617/jobs`).
-2. If any compile/link job failed: download logs, fix patch/GN or step down `fallback_rung` (recording CI failure evidence in `DECISIONS.md`), validate via `validate.yml`, and re-dispatch `build.yml`.
+## Resume Instructions (After `build.yml` `50740401238` Completes)
+1. Inspect `build.yml` run `50740401238` outcome via GitHub REST API (`repos/ycftbwc/spaceship-browser/actions/runs/50740401238/jobs`).
+2. If `link` failed after compiling: draft release `ci-state-50740401238` is now preserved, so fix and re-run `build.yml` with `resume_state_tag=ci-state-50740401238` (skips recompiling!).
 3. If `link` & `release` succeeded: confirm GitHub Release `v159.0.8154.112-1-x86-64-v2` and smoke test pass, then dispatch `.github/workflows/benchmark.yml` (`spaceship_tag=v159.0.8154.112-1-x86-64-v2`, `reference_tag=159.0.8154.112-1`, `runs=5`), download `benchmark-results` artifact into `benchmarks/`, commit results, evaluate `x86-64-v3`, update `DECISIONS.md`/`PROGRESS.md` + `/home/user/agentcontext`, and output Final Report.
