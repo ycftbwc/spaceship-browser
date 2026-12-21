@@ -27,6 +27,10 @@ on:
         description: "Optional custom release tag (defaults to v<CHROMIUM_VERSION>-<REVISION>-<isa>)"
         type: string
         default: ""
+      resume_state_tag:
+        description: "Optional existing ci-state-<run_id> draft tag to skip prep/compile and run link+package directly"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -36,6 +40,7 @@ env:
 
 jobs:
   prep:
+    if: ${{ inputs.resume_state_tag == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -59,6 +64,7 @@ jobs:
 
   compile_01:
     needs: prep
+    if: ${{ inputs.resume_state_tag == '' && needs.prep.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     outputs:
@@ -71,10 +77,11 @@ jobs:
         run: |
           chmod +x scripts/ci_cleanup.sh scripts/ci_prep_source.sh scripts/ci_compile.sh
           bash scripts/ci_prep_source.sh 16
-          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
+          DL_TAG="${{ inputs.resume_state_tag != '' && inputs.resume_state_tag || env.STATE_TAG }}"
+          python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${DL_TAG}" --path build/src/out
       - name: Compile slice 01
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -99,7 +106,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 02
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -124,7 +131,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 03
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -149,7 +156,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 04
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -174,7 +181,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 05
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -199,7 +206,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 06
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -224,7 +231,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 07
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -249,7 +256,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 08
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -274,7 +281,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 09
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -299,7 +306,7 @@ jobs:
           python3 scripts/ci_state.py download --repo "${{ github.repository }}" --tag "${STATE_TAG}" --path build/src/out
       - name: Compile slice 10
         id: compile
-        run: bash scripts/ci_compile.sh build/src out/Default 16500
+        run: bash scripts/ci_compile.sh build/src out/Default 17400
       - name: Save build state
         if: always()
         env:
@@ -309,17 +316,22 @@ jobs:
   link:
     needs: [prep, compile_01, compile_02, compile_03, compile_04, compile_05, compile_06, compile_07, compile_08, compile_09, compile_10]
     if: >-
-      !cancelled() && !failure() && (
-        needs.compile_01.outputs.status == 'compiled' ||
-        needs.compile_02.outputs.status == 'compiled' ||
-        needs.compile_03.outputs.status == 'compiled' ||
-        needs.compile_04.outputs.status == 'compiled' ||
-        needs.compile_05.outputs.status == 'compiled' ||
-        needs.compile_06.outputs.status == 'compiled' ||
-        needs.compile_07.outputs.status == 'compiled' ||
-        needs.compile_08.outputs.status == 'compiled' ||
-        needs.compile_09.outputs.status == 'compiled' ||
-        needs.compile_10.outputs.status == 'compiled'
+      !cancelled() && (
+        inputs.resume_state_tag != '' ||
+        (
+          !failure() && (
+            needs.compile_01.outputs.status == 'compiled' ||
+            needs.compile_02.outputs.status == 'compiled' ||
+            needs.compile_03.outputs.status == 'compiled' ||
+            needs.compile_04.outputs.status == 'compiled' ||
+            needs.compile_05.outputs.status == 'compiled' ||
+            needs.compile_06.outputs.status == 'compiled' ||
+            needs.compile_07.outputs.status == 'compiled' ||
+            needs.compile_08.outputs.status == 'compiled' ||
+            needs.compile_09.outputs.status == 'compiled' ||
+            needs.compile_10.outputs.status == 'compiled'
+          )
+        )
       )
     runs-on: ubuntu-24.04
     timeout-minutes: 330
@@ -343,11 +355,12 @@ jobs:
       - name: Package release tarball and smoke test
         run: |
           python3 scripts/package_tarball.py --isa "${{ inputs.isa }}"
+          sudo apt-get install -y --no-install-recommends             libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2             libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2             libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0
           mkdir -p /tmp/smoke_test
           tar -xf dist/spaceship-browser-*.tar.xz -C /tmp/smoke_test
           PKG_DIR=$(find /tmp/smoke_test -mindepth 1 -maxdepth 1 -type d | head -n 1)
           "${PKG_DIR}/spaceship-browser" --version
-          "${PKG_DIR}/spaceship-browser" --headless=new --no-sandbox --dump-dom "data:text/html,<h1>spaceship-ok</h1>" | grep -q "spaceship-ok"
+          "${PKG_DIR}/spaceship-browser" --headless=new --no-sandbox             --use-gl=angle --use-angle=swiftshader-webgl --enable-unsafe-swiftshader             --dump-dom "data:text/html,<h1>spaceship-ok</h1>" | grep -q "spaceship-ok"
           echo "Smoke test passed!"
       - name: Upload release tarball artifact
         uses: actions/upload-artifact@v4
@@ -381,6 +394,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Cleanup temporary CI state draft release
+        if: ${{ needs.link.result == 'success' && inputs.resume_state_tag == '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

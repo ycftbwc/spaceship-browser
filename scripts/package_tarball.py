@@ -26,13 +26,13 @@ SHIPPED_FILES = [
     "libvulkan.so.1",
     "libqt5_shim.so",
     "libqt6_shim.so",
-    "xdg-mime",
-    "xdg-settings",
 ]
 
 OPTIONAL_FILES = [
     "chrome_sandbox",
     "product_logo_256.png",
+    "xdg-mime",
+    "xdg-settings",
 ]
 
 

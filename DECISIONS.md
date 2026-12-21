@@ -45,4 +45,9 @@ This file records technical decisions, priority-rule evaluations (`Performance >
 
 ## 5. Build & Benchmark Log
 
-- *Pending Phase 3 CI verification.*
+- **Run `50651165617` (2026-12-20/21, Rung 0, `x86-64-v2`)**:
+  - `prep` (`156292825700`): succeeded in `6m 54s`.
+  - `compile_01` (`156295174624`) + `compile_02` (`156388664503`): full Chromium `159.0.8154.112` + 134 patches compiled with zero errors in `7h 50m 56s` across 2 slices (`4h 40m` + `3h 10m`).
+  - `link` (`156451605238`): isolated Rung 0 ThinLTO link (`--lto-O2`, `import_instr_limit=50`, `-O3`, upstream PGO, `--thinlto-jobs=all`) **succeeded in `24m 41s` with `11.51 GB` peak RSS** (`11,507,564 KB`), proving Rung 0 fits inside free 16 GB GitHub-hosted runners without needing fallback rungs.
+  - Packaging failed in `scripts/package_tarball.py` solely because `xdg-mime` and `xdg-settings` are not produced by the `chrome` Ninja target; moved them to `OPTIONAL_FILES` and updated `build.yml` to preserve draft state on `link` failure (`resume_state_tag`) + install headless runtime deps before smoke testing.
+- *Pending clean repackage/release & `benchmark.yml` verification.*
